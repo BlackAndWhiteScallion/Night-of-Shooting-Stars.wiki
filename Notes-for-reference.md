@@ -1,6 +1,7 @@
 Here are some notes for future reference, either for me, or for whoever is reading this.
 
 * Regarding AI structures
+
 AI is a single object, designated ai, under each skill. The AI is applied regardless of whether or not the skill actually has a corresponding effect, or if the skill even has an effect at all. As such, it is possible to adjust the AI for every single character in the game, by adding an AI object onto an universal skill, designated with an underscore as the first letter of its name. (i.e. _unequip). The effectiveness of such a method is varied.
 
 The AI object includes skilltags, effect, and value.
@@ -10,5 +11,6 @@ Note that it does not take much for the AI to brainlessly activate a skill: just
 Skilltags are simply specific flags, to add exceptions to certain rules and AI decisions. 
 For example, the event 'enable:'choosetouse'' will not be enabled at the 'dying' trigger, unless the skill has a 'save:true' tag. A skill with a 'save:true' tag will always allow access to the pre-mentioned event. This applies regardless of what the skill actually does.
 
-* BB-chan's choose all skill.
+* BB-chan's choose all skill
+
 While it is possible to wind back the events, using event.goto and event.redo, it is not possible to find out when an event has finished, or when a step has taken place (unless undergoing an extensive event structure rewrite). It is also not possible to indicate at which step does the choice effect finish resolving. As such, it would be impossible to implement BB-chan without a rewrite of every single choice structure in the entire game. Which is simply too much of an undertaking to go through with.
